@@ -1,0 +1,1109 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ea79f">
+<meta name="description" content="CMTP Medicina Ocupacional. Exames ocupacionais, PCMSO, documentos SST e eSocial para empresas.">
+<title>CMTP | Medicina Ocupacional</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green:#2ea79f;
+    --green-dark:#173b3a;
+    --red:#c54a47;
+    --white:#fff;
+    --light:#f1f8f7;
+    --muted:#71817f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    color:var(--green-dark);
+    background:white;
+    overflow-x:hidden;
+}
+
+.container{width:min(1160px,90%);margin:auto}
+
+a{text-decoration:none;color:inherit}
+
+img{display:block;width:100%;object-fit:cover}
+
+::selection{background:var(--green);color:white}
+
+/* ANIMAÇÕES */
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-13px)}
+}
+
+@keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 #2ea79f35}
+    50%{box-shadow:0 0 0 12px #2ea79f00}
+}
+
+@keyframes rotate{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes slide{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(28px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(25px);
+    transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* TOPO */
+
+.topbar{
+    background:var(--green-dark);
+    color:white;
+    padding:10px;
+    text-align:center;
+    font-size:10px;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:#ffffffed;
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #e9efee;
+}
+
+.nav{
+    min-height:78px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    font-family:'Outfit',sans-serif;
+    font-size:32px;
+    font-weight:800;
+    color:var(--green);
+    letter-spacing:-2px;
+    line-height:1;
+}
+
+.logo span{
+    display:block;
+    font-family:'DM Sans',sans-serif;
+    font-size:8px;
+    color:var(--green-dark);
+    letter-spacing:2.5px;
+    margin-top:5px;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    align-items:center;
+    font-size:12px;
+    font-weight:700;
+}
+
+.nav-links a{transition:.2s}
+.nav-links a:hover{color:var(--green)}
+
+.button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:var(--green);
+    color:white;
+    padding:15px 23px;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:800;
+    transition:.3s;
+    border:1px solid var(--green);
+}
+
+.button:hover{
+    background:var(--green-dark);
+    border-color:var(--green-dark);
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px #173b3a22;
+}
+
+.button.dark{
+    background:var(--green-dark);
+    border-color:var(--green-dark);
+}
+
+.button.dark:hover{
+    background:var(--green);
+    border-color:var(--green);
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    padding:78px 0 85px;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at 80% 20%,#dff4f0 0,transparent 35%),
+    linear-gradient(115deg,#fff 45%,#f3faf8);
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:430px;
+    height:430px;
+    border:1px solid #2ea79f20;
+    border-radius:50%;
+    right:-170px;
+    top:-130px;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1.05fr;
+    align-items:center;
+    gap:65px;
+    position:relative;
+}
+
+.eyebrow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--red);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.eyebrow::before{
+    content:"";
+    width:24px;
+    height:2px;
+    background:var(--red);
+}
+
+.hero h1{
+    font-family:'Outfit',sans-serif;
+    font-size:clamp(43px,5.3vw,68px);
+    line-height:1.03;
+    letter-spacing:-2.8px;
+    font-weight:800;
+    max-width:550px;
+}
+
+.hero h1 span{color:var(--green)}
+
+.hero-description{
+    max-width:460px;
+    color:#687c79;
+    font-size:14px;
+    line-height:1.9;
+    margin:24px 0 30px;
+}
+
+.hero-buttons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.text-link{
+    font-size:12px;
+    font-weight:800;
+    border-bottom:1px solid var(--red);
+    padding-bottom:5px;
+}
+
+.hero-note{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:37px;
+    font-size:11px;
+    color:#71817f;
+}
+
+.note-icon{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#e2f4f0;
+    color:var(--green);
+    display:grid;
+    place-items:center;
+    font-size:17px;
+}
+
+/* COMPOSIÇÃO DE FOTOS */
+
+.hero-visual{
+    height:480px;
+    position:relative;
+}
+
+.hero-main{
+    position:absolute;
+    width:77%;
+    height:100%;
+    right:0;
+    top:0;
+    border-radius:150px 12px 12px 12px;
+    overflow:hidden;
+    box-shadow:0 25px 60px #173b3a18;
+}
+
+.hero-main img{height:100%;transition:transform 1s}
+.hero-main:hover img{transform:scale(1.04)}
+
+.hero-secondary{
+    position:absolute;
+    width:42%;
+    height:195px;
+    left:0;
+    bottom:22px;
+    border:8px solid white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 15px 40px #173b3a20;
+    animation:float 5s ease-in-out infinite;
+}
+
+.hero-secondary img{height:100%}
+
+.hero-tag{
+    position:absolute;
+    right:-15px;
+    bottom:65px;
+    background:white;
+    padding:17px 20px;
+    border-radius:9px;
+    box-shadow:0 10px 35px #173b3a16;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    animation:float 4s ease-in-out infinite;
+}
+
+.hero-tag-icon{
+    width:38px;
+    height:38px;
+    background:#e3f5f1;
+    color:var(--green);
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    font-size:19px;
+}
+
+.hero-tag strong{font-size:11px;display:block}
+.hero-tag small{font-size:9px;color:#84918f}
+
+.circle-decoration{
+    position:absolute;
+    width:65px;
+    height:65px;
+    border:1px dashed var(--green);
+    border-radius:50%;
+    top:15px;
+    left:15px;
+    animation:rotate 20s linear infinite;
+}
+
+/* FAIXA */
+
+.highlight{
+    background:var(--green);
+    color:white;
+    padding:25px 0;
+}
+
+.highlight-content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.highlight strong{
+    font-family:'Outfit',sans-serif;
+    font-size:23px;
+    line-height:1.2;
+}
+
+.highlight p{
+    font-size:12px;
+    max-width:390px;
+    line-height:1.7;
+    color:#e7fffa;
+}
+
+/* FAIXA EM MOVIMENTO */
+
+.moving-strip{
+    overflow:hidden;
+    background:#173b3a;
+    color:white;
+    padding:15px 0;
+    white-space:nowrap;
+}
+
+.moving-track{
+    display:flex;
+    width:max-content;
+    animation:slide 35s linear infinite;
+}
+
+.moving-track span{
+    font-family:'Outfit',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:2px;
+    padding:0 27px;
+}
+
+.moving-track span::after{
+    content:"✳";
+    color:var(--green);
+    margin-left:50px;
+}
+
+/* SERVIÇOS */
+
+section{padding:85px 0}
+
+.services{background:var(--light)}
+
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:30px;
+    margin-bottom:38px;
+}
+
+.section-heading h2{
+    font-family:'Outfit',sans-serif;
+    font-size:clamp(32px,4vw,46px);
+    line-height:1.1;
+    letter-spacing:-1.5px;
+    max-width:590px;
+}
+
+.section-heading p{
+    font-size:12px;
+    line-height:1.8;
+    color:var(--muted);
+    max-width:300px;
+}
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.service-card{
+    background:white;
+    border-radius:11px;
+    overflow:hidden;
+    border:1px solid #e7efed;
+    transition:.35s;
+}
+
+.service-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px #173b3a12;
+}
+
+.service-image{
+    height:220px;
+    overflow:hidden;
+    position:relative;
+}
+
+.service-image img{
+    height:100%;
+    transition:transform .7s;
+}
+
+.service-card:hover .service-image img{transform:scale(1.07)}
+
+.service-content{padding:23px}
+
+.service-number{
+    color:var(--green);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
+
+.service-content h3{
+    font-family:'Outfit',sans-serif;
+    font-size:21px;
+    margin-bottom:9px;
+}
+
+.service-content p{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.service-arrow{
+    margin-top:18px;
+    color:var(--red);
+    font-size:12px;
+    font-weight:800;
+}
+
+/* BLOCO PCMSO */
+
+.pcmso{
+    background:white;
+}
+
+.pcmso-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:75px;
+    align-items:center;
+}
+
+.pcmso-visual{
+    height:450px;
+    position:relative;
+}
+
+.pcmso-visual img{
+    height:100%;
+    border-radius:12px 100px 12px 12px;
+}
+
+.pcmso-stamp{
+    position:absolute;
+    right:-25px;
+    bottom:35px;
+    background:var(--red);
+    color:white;
+    padding:20px 23px;
+    border-radius:8px;
+    box-shadow:0 12px 30px #c54a4730;
+}
+
+.pcmso-stamp strong{
+    display:block;
+    font-family:'Outfit',sans-serif;
+    font-size:25px;
+}
+
+.pcmso-stamp small{
+    font-size:9px;
+    letter-spacing:1px;
+}
+
+.pcmso-copy h2,
+.esocial h2{
+    font-family:'Outfit',sans-serif;
+    font-size:clamp(35px,4vw,49px);
+    line-height:1.08;
+    letter-spacing:-1.5px;
+}
+
+.pcmso-copy h2 span{color:var(--green)}
+
+.pcmso-copy p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+    margin:20px 0 25px;
+}
+
+.feature-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin:25px 0;
+}
+
+.feature{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    font-size:11px;
+    font-weight:700;
+}
+
+.feature b{
+    display:grid;
+    place-items:center;
+    width:25px;
+    height:25px;
+    background:#e5f5f1;
+    color:var(--green);
+    border-radius:50%;
+    flex-shrink:0;
+}
+
+/* ESOCIAL */
+
+.esocial{
+    background:var(--green-dark);
+    color:white;
+    position:relative;
+    overflow:hidden;
+}
+
+.esocial::after{
+    content:"SST";
+    position:absolute;
+    font-family:'Outfit',sans-serif;
+    font-size:260px;
+    font-weight:800;
+    color:#ffffff08;
+    right:-20px;
+    bottom:-90px;
+    pointer-events:none;
+}
+
+.esocial-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:70px;
+    position:relative;
+    z-index:1;
+}
+
+.esocial h2 span{color:#54c8b8}
+
+.esocial p{
+    color:#c2d8d4;
+    font-size:13px;
+    line-height:1.9;
+    margin:20px 0 25px;
+}
+
+.esocial-image{
+    height:360px;
+    position:relative;
+}
+
+.esocial-image img{
+    height:100%;
+    border-radius:12px;
+}
+
+.esocial-label{
+    position:absolute;
+    left:-20px;
+    top:30px;
+    background:var(--green);
+    padding:15px 20px;
+    font-size:11px;
+    font-weight:800;
+    border-radius:6px;
+    box-shadow:0 10px 30px #0003;
+}
+
+/* ALERTA */
+
+.alert{
+    background:#f8ecea;
+    padding:35px 0;
+}
+
+.alert-content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:35px;
+}
+
+.alert-title{
+    display:flex;
+    align-items:center;
+    gap:17px;
+}
+
+.alert-icon{
+    background:var(--red);
+    color:white;
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    font-size:22px;
+    flex-shrink:0;
+    animation:pulse 2s infinite;
+}
+
+.alert h3{
+    font-family:'Outfit',sans-serif;
+    font-size:22px;
+}
+
+.alert p{
+    font-size:12px;
+    color:#806e6b;
+    line-height:1.8;
+    max-width:440px;
+}
+
+/* CONTATO */
+
+.contact{
+    padding:90px 0;
+    background:
+    radial-gradient(circle at 90% 20%,#e4f5f1 0,transparent 35%),
+    white;
+}
+
+.contact-grid{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+}
+
+.contact h2{
+    font-family:'Outfit',sans-serif;
+    font-size:clamp(35px,4.5vw,53px);
+    line-height:1.08;
+    letter-spacing:-1.8px;
+    max-width:670px;
+}
+
+.contact h2 span{color:var(--green)}
+
+.contact p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin-top:15px;
+}
+
+/* RODAPÉ */
+
+footer{
+    background:#112d2c;
+    color:white;
+    padding:32px 0;
+}
+
+.footer-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+}
+
+.footer-logo{
+    font-family:'Outfit',sans-serif;
+    font-size:30px;
+    color:var(--green);
+    font-weight:800;
+}
+
+footer p{
+    color:#a9c0bc;
+    font-size:10px;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:90;
+    width:58px;
+    height:58px;
+    display:grid;
+    place-items:center;
+    background:#20bd68;
+    color:white;
+    border-radius:50%;
+    font-size:26px;
+    box-shadow:0 8px 25px #20bd6850;
+    transition:.3s;
+    animation:float 4s ease-in-out infinite;
+}
+
+.whatsapp:hover{transform:scale(1.1)}
+
+/* RESPONSIVO */
+
+@media(max-width:850px){
+    .nav-links{display:none}
+    .hero-grid,.pcmso-grid,.esocial-grid{grid-template-columns:1fr}
+    .hero-grid{gap:45px}
+    .hero-visual{height:420px}
+    .section-heading{align-items:flex-start;flex-direction:column}
+    .pcmso-grid,.esocial-grid{gap:40px}
+    .highlight-content{align-items:flex-start;flex-direction:column}
+    .esocial-image{order:-1}
+    .service-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:560px){
+    .container{width:90%}
+    .nav{min-height:68px}
+    .logo{font-size:27px}
+    .nav-button{padding:12px;font-size:10px}
+    .hero{padding:55px 0}
+    .hero h1{font-size:44px}
+    .hero-visual{height:320px}
+    .hero-main{width:83%}
+    .hero-secondary{height:125px;width:45%;border-width:5px}
+    .hero-tag{right:-5px;bottom:35px;padding:11px}
+    .hero-tag-icon{width:30px;height:30px}
+    .hero-tag strong{font-size:9px}
+    .hero-tag small{font-size:8px}
+    .circle-decoration{width:45px;height:45px}
+    .highlight strong{font-size:20px}
+    section{padding:60px 0}
+    .service-grid{grid-template-columns:1fr}
+    .service-image{height:210px}
+    .pcmso-visual{height:310px}
+    .pcmso-stamp{right:-8px;padding:14px}
+    .pcmso-stamp strong{font-size:21px}
+    .esocial-image{height:260px}
+    .esocial-label{left:-7px}
+    .feature-list{grid-template-columns:1fr 1fr}
+    .alert-content,.contact-grid{align-items:flex-start;flex-direction:column}
+    .contact h2{font-size:39px}
+    .footer-content{align-items:flex-start;flex-direction:column}
+    .whatsapp{width:53px;height:53px;right:16px;bottom:16px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
+    }
+    .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    MEDICINA OCUPACIONAL &nbsp; • &nbsp; SAÚDE &nbsp; • &nbsp; SEGURANÇA &nbsp; • &nbsp; PREVENÇÃO
+</div>
+
+<header>
+    <div class="container nav">
+        <a href="#" class="logo">
+            CMTP
+            <span>MEDICINA OCUPACIONAL</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#servicos">Serviços</a>
+            <a href="#pcmso">PCMSO</a>
+            <a href="#esocial">eSocial SST</a>
+        </nav>
+
+        <a class="button nav-button" href="#contato">Solicitar atendimento ↗</a>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div class="reveal">
+            <div class="eyebrow">Saúde ocupacional para empresas</div>
+
+            <h1>
+                Pessoas saudáveis. <span>Empresas preparadas.</span>
+            </h1>
+
+            <p class="hero-description">
+                Medicina ocupacional e segurança do trabalho com soluções para exames, programas, documentos e obrigações legais da sua empresa.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#contato" class="button">Fale com a CMTP ↗</a>
+                <a href="#servicos" class="text-link">Conheça os serviços</a>
+            </div>
+
+            <div class="hero-note">
+                <div class="note-icon">✚</div>
+                <span>Saúde do trabalhador integrada à gestão da empresa.</span>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal">
+            <div class="circle-decoration"></div>
+
+            <div class="hero-main">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1100&q=90" alt="Médica em ambiente clínico">
+            </div>
+
+            <div class="hero-secondary">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=650&q=90" alt="Profissional de saúde realizando atendimento">
+            </div>
+
+            <div class="hero-tag">
+                <div class="hero-tag-icon">✚</div>
+                <div>
+                    <strong>Medicina ocupacional</strong>
+                    <small>Prevenção e acompanhamento</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="highlight">
+    <div class="container highlight-content">
+        <strong>Saúde ocupacional faz parte da gestão.</strong>
+        <p>Exames, documentos e acompanhamento técnico para manter as obrigações da empresa organizadas.</p>
+    </div>
+</div>
+
+<div class="moving-strip">
+    <div class="moving-track">
+        <span>EXAMES OCUPACIONAIS</span>
+        <span>PCMSO</span>
+        <span>SEGURANÇA DO TRABALHO</span>
+        <span>DOCUMENTAÇÃO SST</span>
+        <span>eSOCIAL</span>
+        <span>EXAMES OCUPACIONAIS</span>
+        <span>PCMSO</span>
+        <span>SEGURANÇA DO TRABALHO</span>
+        <span>DOCUMENTAÇÃO SST</span>
+        <span>eSOCIAL</span>
+    </div>
+</div>
+
+<section class="services" id="servicos">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div>
+                <div class="eyebrow">Soluções CMTP</div>
+                <h2>Saúde e segurança em diferentes etapas da rotina empresarial.</h2>
+            </div>
+            <p>Serviços para atender às necessidades de saúde ocupacional e segurança do trabalho da sua empresa.</p>
+        </div>
+
+        <div class="service-grid">
+
+            <article class="service-card reveal">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=850&q=90" alt="Médico em consultório">
+                </div>
+                <div class="service-content">
+                    <div class="service-number">01 / MEDICINA</div>
+                    <h3>Exames ocupacionais</h3>
+                    <p>Admissional, periódico, retorno ao trabalho, mudança de risco e demissional.</p>
+                    <div class="service-arrow">Atendimento médico ↗</div>
+                </div>
+            </article>
+
+            <article class="service-card reveal">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=850&q=90" alt="Atendimento e avaliação de saúde">
+                </div>
+                <div class="service-content">
+                    <div class="service-number">02 / PROGRAMAS</div>
+                    <h3>PCMSO</h3>
+                    <p>Planejamento e acompanhamento do Programa de Controle Médico de Saúde Ocupacional.</p>
+                    <div class="service-arrow">Gestão de saúde ↗</div>
+                </div>
+            </article>
+
+            <article class="service-card reveal">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=850&q=90" alt="Profissional em ambiente técnico">
+                </div>
+                <div class="service-content">
+                    <div class="service-number">03 / SEGURANÇA</div>
+                    <h3>Documentação SST</h3>
+                    <p>PGR, LTCAT, AEP, PPP e demais documentos relacionados à segurança do trabalho.</p>
+                    <div class="service-arrow">Documentação técnica ↗</div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="pcmso" id="pcmso">
+    <div class="container pcmso-grid">
+
+        <div class="pcmso-visual reveal">
+            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=1000&q=90" alt="Médica atendendo paciente em consultório">
+            <div class="pcmso-stamp">
+                <strong>PCMSO</strong>
+                <small>CONTROLE MÉDICO OCUPACIONAL</small>
+            </div>
+        </div>
+
+        <div class="pcmso-copy reveal">
+            <div class="eyebrow">Gestão ocupacional</div>
+
+            <h2>Mais controle sobre a <span>saúde dos colaboradores.</span></h2>
+
+            <p>
+                O acompanhamento ocupacional envolve muito mais do que realizar exames. É necessário manter programas, registros e documentos alinhados aos riscos e às atividades desenvolvidas pela empresa.
+            </p>
+
+            <div class="feature-list">
+                <div class="feature"><b>✓</b> Acompanhamento médico</div>
+                <div class="feature"><b>✓</b> Exames ocupacionais</div>
+                <div class="feature"><b>✓</b> Gestão documental</div>
+                <div class="feature"><b>✓</b> Prevenção de riscos</div>
+            </div>
+
+            <a href="#contato" class="button">Consultar serviços ↗</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="esocial" id="esocial">
+    <div class="container esocial-grid">
+
+        <div class="reveal">
+            <div class="eyebrow">Obrigações digitais</div>
+
+            <h2>eSocial SST: dados corretos e <span>envios dentro dos prazos.</span></h2>
+
+            <p>
+                Os eventos de Saúde e Segurança do Trabalho exigem informações consistentes e integração com a documentação ocupacional da empresa.
+            </p>
+
+            <p>
+                A CMTP auxilia na gestão e transmissão dos eventos S-2210, S-2220 e S-2240.
+            </p>
+
+            <a href="#contato" class="button">Solicitar atendimento ↗</a>
+        </div>
+
+        <div class="esocial-image reveal">
+            <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=1000&q=90" alt="Equipe de profissionais da área da saúde">
+            <div class="esocial-label">GESTÃO DE SST DIGITAL</div>
+        </div>
+
+    </div>
+</section>
+
+<div class="alert">
+    <div class="container alert-content">
+        <div class="alert-title">
+            <div class="alert-icon">!</div>
+            <h3>Não deixe pendências ocupacionais acumularem.</h3>
+        </div>
+
+        <p>
+            Exames vencidos, documentos desatualizados e eventos não enviados podem gerar irregularidades. Acompanhe as obrigações de SST da sua empresa.
+        </p>
+    </div>
+</div>
+
+<section class="contact" id="contato">
+    <div class="container contact-grid reveal">
+
+        <div>
+            <div class="eyebrow">Atendimento CMTP</div>
+
+            <h2>Uma gestão ocupacional organizada começa com as <span>decisões certas.</span></h2>
+
+            <p>Consulte nossos serviços e solicite atendimento para sua empresa.</p>
+        </div>
+
+        <a class="button whatsapp-link" href="#" target="_blank" rel="noopener">
+            Falar com a CMTP ↗
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <div>
+            <div class="footer-logo">CMTP</div>
+            <p>MEDICINA OCUPACIONAL</p>
+        </div>
+
+        <p>Saúde, prevenção e segurança para sua empresa.</p>
+    </div>
+</footer>
+
+<a class="whatsapp whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="Fale pelo WhatsApp">
+    ☎
+</a>
+
+<script>
+const WHATSAPP_NUMBER = "5500000000000";
+const MESSAGE = "Olá! Gostaria de informações sobre os serviços da CMTP.";
+
+document.querySelectorAll(".whatsapp-link").forEach(link => {
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MESSAGE)}`;
+});
+
+// Animação de entrada ao rolar a página
+const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
